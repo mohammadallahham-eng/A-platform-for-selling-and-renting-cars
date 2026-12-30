@@ -1,0 +1,44 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    environment:
+      APP_ENV: local
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: carmarket
+      DB_USERNAME: carmarket
+      DB_PASSWORD: local_development_only
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: carmarket
+      MYSQL_USER: carmarket
+      MYSQL_PASSWORD: local_development_only
+      MYSQL_ROOT_PASSWORD: local_root_dev_only
+    ports:
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -plocal_root_dev_only --silent"]
+      interval: 5s
+      retries: 20
+      timeout: 3s
+    volumes:
+      - mysql_data:/var/lib/mysql
+  assets:
+    image: node:22-alpine
+    profiles: ["tools"]
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app
+    command: sh -lc "npm install && npm run build"
+volumes:
+  mysql_data:

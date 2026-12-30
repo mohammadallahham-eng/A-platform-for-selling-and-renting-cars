@@ -1,0 +1,6 @@
+<?php $__env->startSection('title','تسجيل الدخول'); ?>
+<?php $__env->startSection('content'); ?>
+<section class="auth-wrap"><div class="auth-box"><span class="eyebrow dark">أهلاً برجعتك</span><h1>سجّل دخولك</h1><p>ادخل على حسابك لتتابع حجوزاتك وإعلاناتك.</p><form method="post" action="<?php echo e(route('login.submit')); ?>" class="stack-form"><?php echo csrf_field(); ?><label>البريد الإلكتروني<input name="email" type="email" value="<?php echo e(old('email')); ?>" autocomplete="email" required></label><label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required></label><div class="inline-between"><label class="checkbox-line"><input type="checkbox" name="remember" value="1"> تذكرني</label><a href="<?php echo e(route('password.request')); ?>">نسيت كلمة المرور؟</a></div><button class="btn primary full">دخول ←</button></form><p class="auth-foot">ما عندك حساب؟ <a href="<?php echo e(route('register')); ?>">أنشئ حساب مجاناً</a></p></div></section>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\lhaam\OneDrive\Desktop\Car_Platform_Project\CarMarket_Laravel13_PHP83\resources\views/auth/login.blade.php ENDPATH**/ ?>

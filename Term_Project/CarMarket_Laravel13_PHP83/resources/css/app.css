@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@source '../views/**/*.blade.php';
+
+/* TailwindCSS 4 build integration. Core site styles are also available in
+   public/css/site.css as an offline fallback before npm run build. */
